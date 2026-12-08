@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "name": "fullstack-alchemy",
+  "kind": "flavor",
+  "label": "Fullstack (Alchemy)",
+  "description": "React SPA + Worker API, infra as typed Effect code with alchemy",
+  "notes": ["connect Cloudflare with `bun x alchemy profile edit --add Cloudflare` before deploy"]
+}
