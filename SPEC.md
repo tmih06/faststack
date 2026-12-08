@@ -56,14 +56,20 @@ Rules:
 
 ## 3. Repo layout and ownership
 
+The repo root IS the `faststack` npm package. No workspaces, no nesting.
+This makes `npx github:tmih06/faststack` work before any npm publish and keeps
+template shipping trivial (templates/ is already at root).
+
 ```
 faststack/
   SPEC.md                       this file (lead owns)
   README.md                     user-facing docs (lead owns, devs contribute sections)
-  package.json                  bun workspace root: packages/*
+  package.json                  THE faststack package: bin, deps, files        [SYSTEMS]
+  src/                          CLI TypeScript source                          [SYSTEMS]
   packages/
-    cli/                        npm package "faststack", bin faststack       [SYSTEMS]
-    create/                     npm package "create-faststack", thin alias   [SYSTEMS]
+    create/                     standalone `create-faststack` alias package
+                                (own package.json, published separately,
+                                NOT a workspace member)                        [SYSTEMS]
   templates/
     web/                        vite+ React SPA on CF static assets          [FRONTEND]
     fullstack/                  web + CF worker, /api, Durable Objects       [FRONTEND]
@@ -310,23 +316,25 @@ validated `/^[a-z0-9][a-z0-9-]*$/`; auto-fix and tell the user.
 
 ### 7.4 The faststack repo itself
 
-- Monorepo with bun workspaces: `packages/cli` is the published `faststack`
-  package, `packages/create` is the `create-faststack` alias depending on it
-  (so `npm create faststack` works). Templates live at repo root as data.
-- CLI: TypeScript in `packages/cli/src`, built with tsdown to a single ESM file
-  with `#!/usr/bin/env node` shebang. Runs on Node >= 20 and Bun; no Bun-only
-  APIs. Dependencies pinned exactly, minimal. `@clack/prompts` is the approved
-  TUI lib (verify current version; if a clearly better maintained successor
-  exists, report before switching).
-- Templates ship INSIDE the npm package: a sync step copies root `templates/`
-  into `packages/cli/templates` before pack/publish (`prepack`). No runtime
-  network fetch of templates. CLI resolves them relative to its own package
-  root, with dev-mode override `FASTSTACK_TEMPLATES_DIR` for repo development.
+- Root `package.json` IS the published `faststack` package: `bin` pointing at
+  the built CLI, `files: ["dist", "templates"]`, and a `prepare` script that
+  builds, so git-based installs self-build. Dependencies pinned exactly,
+  minimal. `@clack/prompts` is the approved TUI lib.
+- CLI source in `src/`, TypeScript, built with tsdown to a single ESM file in
+  `dist/` with `#!/usr/bin/env node` shebang. Runs on Node >= 20 and Bun;
+  no Bun-only APIs.
+- Templates ship INSIDE the package since they live at repo root. No runtime
+  network fetch of templates. CLI resolves `templates/` relative to its own
+  package root, with dev-mode override `FASTSTACK_TEMPLATES_DIR` for repo
+  development.
+- `packages/create/` is a one-file alias package depending on `faststack`,
+  bin re-exporting it, so `npm create faststack` works. Own package.json,
+  published separately, NOT a workspace member. There is no bun workspace.
 - Distribution channels, in order of preference:
   1. npm publish: `npx faststack` / `npm create faststack` / `bunx faststack`.
-  2. GitHub Release tarball fallback (needs no npm account): publish the packed
-     tarball as a release asset, users run `npx <tarball-url>`.
-- `npx github:tmih06/faststack` is NOT a supported path (workspace layout).
+  2. `npx github:tmih06/faststack` — works because root package + prepare
+     self-builds. Available the moment the first working version is pushed.
+  3. GitHub Release tarball fallback: `npx <tarball-url>`, needs no npm account.
 
 ## 8. Verification contract
 

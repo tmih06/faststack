@@ -1,11 +1,8 @@
 {
-  "name": "faststack-monorepo",
-  "private": true,
+  "name": "faststack",
+  "version": "0.1.0",
+  "description": "Interactive scaffolding CLI for a fast modern stack: bun, vite+, React/Redact, Cloudflare, astro, go.",
   "type": "module",
-  "workspaces": [
-    "packages/*"
-  ],
-  "scripts": {
-    "check": "bun run --cwd packages/cli check"
-  }
+  "license": "MIT",
+  "private": true
 }
