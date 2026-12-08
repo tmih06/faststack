@@ -35,6 +35,7 @@ export class VisitCounter extends DurableObject<Env> {
       1,
       1,
     );
+
     const row = this.ctx.storage.sql
       .exec<CounterRow>("SELECT total FROM visits WHERE id = ?", "site")
       .one();
@@ -66,11 +67,13 @@ function preloadingGuide(): PreloadingGuide {
       },
       {
         title: "2. The loader coordinates",
-        detail: "The loader starts the route query without waiting for the component to mount.",
+        detail:
+          "The loader starts the route query without waiting for the component to mount.",
       },
       {
         title: "3. The component subscribes",
-        detail: "useSuspenseQuery reads the same query key, so the page renders with cached data.",
+        detail:
+          "useSuspenseQuery reads the same query key, so the page renders with cached data.",
       },
     ],
   };
@@ -87,21 +90,24 @@ async function launchStatus(env: Env): Promise<LaunchStatus> {
         label: "critical query",
         status: "ready",
         value: "before render",
-        detail: "The route loader awaited the same worker-backed query this component subscribes to.",
+        detail:
+          "The route loader awaited the same worker-backed query this component subscribes to.",
       },
       {
         id: "worker-api",
         label: "worker api",
         status: "ready",
         value: "/api/*",
-        detail: "Cloudflare runs the Worker first for API paths while static assets serve the SPA.",
+        detail:
+          "Cloudflare runs the Worker first for API paths while static assets serve the SPA.",
       },
       {
         id: "durable-object",
         label: "durable object",
         status: "watch",
         value: "sqlite",
-        detail: "A SQLite-backed VisitCounter migration is declared and increments on each status read.",
+        detail:
+          "A SQLite-backed VisitCounter migration is declared and increments on each status read.",
       },
     ],
   };

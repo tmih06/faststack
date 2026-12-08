@@ -134,7 +134,9 @@ export default defineConfig({
       autoCodeSplitting: true,
     }),
 {{#if styling-stylex}}
-    stylex.vite({ runtimeInjection: false, useCSSLayers: true }),
+    // SAFETY: @stylexjs/unplugin types framework factories as any while returning framework plugin objects.
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- StyleX returns the Vite plugin shape at runtime
+    stylex.vite({ runtimeInjection: false, useCSSLayers: true }) as PluginOption,
 {{/if}}
     react(),
 {{#if react-compiler}}

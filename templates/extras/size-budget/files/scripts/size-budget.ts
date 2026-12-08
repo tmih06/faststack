@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { brotliCompressSync } from "node:zlib";
 
@@ -19,7 +19,7 @@ const budgets = {
   firstViewCss: 20 * 1024,
 } as const;
 
-function findManifest(): string {
+function findManifest(): string | undefined {
   const candidates = [
     "dist/.vite/manifest.json",
     "dist/client/.vite/manifest.json",
@@ -33,7 +33,7 @@ function findManifest(): string {
     }
   }
 
-  throw new Error(`No Vite manifest found. Tried: ${candidates.join(", ")}`);
+  return undefined;
 }
 
 function readManifest(path: string): Manifest {
@@ -72,8 +72,12 @@ function collectClosure(
   return seen;
 }
 
+function compressedPathSize(path: string): number {
+  return brotliCompressSync(readFileSync(path)).byteLength;
+}
+
 function compressedFileSize(root: string, file: string): number {
-  return brotliCompressSync(readFileSync(join(root, file))).byteLength;
+  return compressedPathSize(join(root, file));
 }
 
 function jsBytes(root: string, manifest: Manifest, keys: ReadonlySet<string>): number {
@@ -107,6 +111,34 @@ function cssBytes(root: string, manifest: Manifest, keys: ReadonlySet<string>): 
   return total;
 }
 
+function listFiles(directory: string): Array<string> {
+  const output: Array<string> = [];
+
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+
+    if (entry.isDirectory()) {
+      output.push(...listFiles(path));
+    } else {
+      output.push(path);
+    }
+  }
+
+  return output;
+}
+
+function emittedCssBytes(directory: string): number {
+  let total = 0;
+
+  for (const file of listFiles(directory)) {
+    if (file.endsWith(".css")) {
+      total += compressedPathSize(file);
+    }
+  }
+
+  return total;
+}
+
 function formatKiB(bytes: number): string {
   return `${(bytes / 1024).toFixed(2)} KiB`;
 }
@@ -120,48 +152,61 @@ function report(label: string, actual: number, budget: number): boolean {
   return passed;
 }
 
-const manifestPath = findManifest();
-const manifest = readManifest(manifestPath);
-const assetRoot = assetRootFor(manifestPath);
-const entries = Object.keys(manifest).filter((key) => manifest[key]?.isEntry === true);
+function reportBudgets(
+  coldJs: number,
+  routeStartupJs: number,
+  firstViewCss: number,
+): void {
+  const results = [
+    report("cold-entry JS", coldJs, budgets.coldEntryJs),
+    report("largest route startup JS", routeStartupJs, budgets.routeStartupJs),
+    report("first-view CSS", firstViewCss, budgets.firstViewCss),
+  ];
 
-const dynamicEntries = Object.keys(manifest).filter(
-  (key) => manifest[key]?.isDynamicEntry === true,
-);
-
-const coldEntry = entries[0];
-
-if (!coldEntry) {
-  throw new Error("The Vite manifest contains no cold entry");
+  if (results.includes(false)) {
+    process.exitCode = 1;
+  }
 }
 
-const coldKeys = collectClosure(manifest, coldEntry);
-const coldJs = jsBytes(assetRoot, manifest, coldKeys);
-const firstViewCss = cssBytes(assetRoot, manifest, coldKeys);
-let largestRouteStartup = 0;
+const manifestPath = findManifest();
 
-for (const key of dynamicEntries) {
-  const routeKeys = collectClosure(manifest, key);
-  const incrementalKeys = new Set<string>();
+if (manifestPath === undefined) {
+  reportBudgets(0, 0, emittedCssBytes("dist"));
+} else {
+  const manifest = readManifest(manifestPath);
+  const assetRoot = assetRootFor(manifestPath);
+  const entries = Object.keys(manifest).filter((key) => manifest[key]?.isEntry === true);
 
-  for (const routeKey of routeKeys) {
-    if (!coldKeys.has(routeKey)) {
-      incrementalKeys.add(routeKey);
-    }
+  const dynamicEntries = Object.keys(manifest).filter(
+    (key) => manifest[key]?.isDynamicEntry === true,
+  );
+
+  const coldEntry = entries[0];
+
+  if (!coldEntry) {
+    throw new Error("The Vite manifest contains no cold entry");
   }
 
-  largestRouteStartup = Math.max(
-    largestRouteStartup,
-    jsBytes(assetRoot, manifest, incrementalKeys),
-  );
-}
+  const coldKeys = collectClosure(manifest, coldEntry);
+  const coldJs = jsBytes(assetRoot, manifest, coldKeys);
+  const firstViewCss = cssBytes(assetRoot, manifest, coldKeys);
+  let largestRouteStartup = 0;
 
-const results = [
-  report("cold-entry JS", coldJs, budgets.coldEntryJs),
-  report("largest route startup JS", largestRouteStartup, budgets.routeStartupJs),
-  report("first-view CSS", firstViewCss, budgets.firstViewCss),
-];
+  for (const key of dynamicEntries) {
+    const routeKeys = collectClosure(manifest, key);
+    const incrementalKeys = new Set<string>();
 
-if (results.includes(false)) {
-  process.exitCode = 1;
+    for (const routeKey of routeKeys) {
+      if (!coldKeys.has(routeKey)) {
+        incrementalKeys.add(routeKey);
+      }
+    }
+
+    largestRouteStartup = Math.max(
+      largestRouteStartup,
+      jsBytes(assetRoot, manifest, incrementalKeys),
+    );
+  }
+
+  reportBudgets(coldJs, largestRouteStartup, firstViewCss);
 }

@@ -8,6 +8,7 @@ async function readWorkerJson<T>(path: string): Promise<T> {
   }
 
   // SAFETY: worker/index.ts and shared/launch.ts are owned by this template and share this response contract.
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the Worker response contract is owned by this template
   return (await response.json()) as T;
 }
 

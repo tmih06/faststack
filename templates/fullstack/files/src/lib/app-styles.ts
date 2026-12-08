@@ -1,7 +1,7 @@
 {{#if styling-stylex}}
-import * as stylex from "@stylexjs/stylex";
+import { create, props } from "@stylexjs/stylex";
 
-const styles = stylex.create({
+const styles = create({
   shell: {
     backgroundColor: "#f5f6fb",
     color: "#171724",
@@ -178,29 +178,29 @@ function classNameOf(props: { className?: string }) {
 }
 
 export const classes = {
-  shell: classNameOf(stylex.props(styles.shell)),
-  header: classNameOf(stylex.props(styles.header)),
-  brand: classNameOf(stylex.props(styles.brand)),
-  nav: classNameOf(stylex.props(styles.nav)),
-  navLink: classNameOf(stylex.props(styles.navLink)),
-  main: classNameOf(stylex.props(styles.main)),
-  page: classNameOf(stylex.props(styles.page)),
-  kicker: classNameOf(stylex.props(styles.kicker)),
-  title: classNameOf(stylex.props(styles.title)),
-  lead: classNameOf(stylex.props(styles.lead)),
-  grid: classNameOf(stylex.props(styles.grid)),
-  card: classNameOf(stylex.props(styles.card)),
-  cardTopline: classNameOf(stylex.props(styles.cardTopline)),
-  cardLabel: classNameOf(stylex.props(styles.cardLabel)),
-  statusReady: classNameOf(stylex.props(styles.statusReady)),
-  statusWatch: classNameOf(stylex.props(styles.statusWatch)),
-  cardValue: classNameOf(stylex.props(styles.cardValue)),
-  cardDetail: classNameOf(stylex.props(styles.cardDetail)),
-  meta: classNameOf(stylex.props(styles.meta)),
-  steps: classNameOf(stylex.props(styles.steps)),
-  step: classNameOf(stylex.props(styles.step)),
-  buttonLink: classNameOf(stylex.props(styles.buttonLink)),
-  footer: classNameOf(stylex.props(styles.footer)),
+  shell: classNameOf(props(styles.shell)),
+  header: classNameOf(props(styles.header)),
+  brand: classNameOf(props(styles.brand)),
+  nav: classNameOf(props(styles.nav)),
+  navLink: classNameOf(props(styles.navLink)),
+  main: classNameOf(props(styles.main)),
+  page: classNameOf(props(styles.page)),
+  kicker: classNameOf(props(styles.kicker)),
+  title: classNameOf(props(styles.title)),
+  lead: classNameOf(props(styles.lead)),
+  grid: classNameOf(props(styles.grid)),
+  card: classNameOf(props(styles.card)),
+  cardTopline: classNameOf(props(styles.cardTopline)),
+  cardLabel: classNameOf(props(styles.cardLabel)),
+  statusReady: classNameOf(props(styles.statusReady)),
+  statusWatch: classNameOf(props(styles.statusWatch)),
+  cardValue: classNameOf(props(styles.cardValue)),
+  cardDetail: classNameOf(props(styles.cardDetail)),
+  meta: classNameOf(props(styles.meta)),
+  steps: classNameOf(props(styles.steps)),
+  step: classNameOf(props(styles.step)),
+  buttonLink: classNameOf(props(styles.buttonLink)),
+  footer: classNameOf(props(styles.footer)),
 };
 {{/if}}
 {{#unless styling-stylex}}
