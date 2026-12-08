@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "name": "zzz",
+  "kind": "extra",
+  "label": "ZZZ",
+  "description": "Last alphabetically",
+  "appliesTo": ["fixture-basic", "fixture-other"]
+}

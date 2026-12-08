@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "style": "echo style"
+  },
+  "dependencies": {
+    "shared": "4.0.0",
+    "style-lib": "1.0.0"
+  }
+}

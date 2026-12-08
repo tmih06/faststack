@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "name": "fixture-basic",
+  "kind": "flavor",
+  "label": "Fixture Basic",
+  "description": "Fixture flavor for engine tests"
+}

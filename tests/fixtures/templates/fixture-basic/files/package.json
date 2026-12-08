@@ -1,0 +1,18 @@
+{
+  "name": "{{PROJECT_SLUG}}",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "echo dev",
+    "test": "echo test"
+  },
+  "dependencies": {
+    "base": "1.0.0",
+    "shared": "1.0.0"
+  },
+  "nested": {
+    "keep": true,
+    "value": "base"
+  },
+  "arrayValue": ["base"]
+}

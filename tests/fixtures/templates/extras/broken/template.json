@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "name": "broken",
+  "kind": "extra",
+  "label": "Broken",
+  "description": "Invalid conditional fixture",
+  "appliesTo": ["fixture-basic"]
+}

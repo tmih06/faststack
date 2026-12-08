@@ -1,0 +1,13 @@
+{
+  "scripts": {
+    "extra-a": "echo a"
+  },
+  "dependencies": {
+    "aaa": "1.0.0",
+    "shared": "2.0.0"
+  },
+  "nested": {
+    "value": "aaa"
+  },
+  "arrayValue": ["aaa"]
+}

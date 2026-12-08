@@ -40,7 +40,8 @@ $ npx faststack [dir]
 CLI flags for CI and non-interactive use:
 
 ```
-faststack [dir] [--flavor web|fullstack|fullstack-alchemy|static|cli|go]
+faststack [dir] [--name <display name>]
+  [--flavor web|fullstack|fullstack-alchemy|static|cli|go]
   [--styling tailwind|stylex|none] [--extras a,b,c | --no-extras]
   [--yes/-y] [--no-install] [--no-git] [--force]
 ```
@@ -125,6 +126,7 @@ templates/<name>/
 
   // optional:
   "conflicts": ["stylex"],       // mutually exclusive (styling handled by group)
+  "group": "Quality",             // optional multiselect group label
   "postInstall": [
     { "cmd": "bunx", "args": ["skills", "add", "tmih06/skills"], "when": "install" }
   ],
@@ -144,8 +146,10 @@ flavors in fixed order from section 5, extras alphabetically within their group.
    by template authors; prefer conditional blocks.
 2. **Tokens**: `{{PROJECT_NAME}}` (display name) and `{{PROJECT_SLUG}}`
    (kebab-case, used in package.json name, wrangler name) are substituted in all
-   text files. Binary files (`.png .jpg .jpeg .gif .ico .webp .woff .woff2 .ttf
-   .otf .avif .mp4 .webm .pdf`) are copied raw with no processing.
+   text files. `{{PROJECT_SLUG}}` is also substituted in relative file and
+   directory names, which enables layouts such as `cmd/<slug>/main.go`.
+   Binary files (`.png .jpg .jpeg .gif .ico .webp .woff .woff2 .ttf .otf
+   .avif .mp4 .webm .pdf`) are copied raw with no processing.
 3. **Conditional blocks**: in text files, lines between `{{#if <extra>}}` and
    `{{/if}}` are kept only when that extra/choice is selected; `{{#unless <x>}}`
    inverts. Nesting is not supported. The markers themselves are always stripped.
@@ -164,10 +168,12 @@ flavors in fixed order from section 5, extras alphabetically within their group.
 
 ### 4.4 Post-install
 
-After file copy: `git init` (if selected) → package-manager install with bun
-(`bun install`, if selected) → each selected extra's `postInstall` entries in
-order. Failures in postInstall warn but do not fail the scaffold; they are
-collected into the outro notes.
+After file copy: `git init` (if selected) → dependency install when selected
+(`bun install` for package.json projects, `go mod download` for Go projects) →
+each selected extra's `postInstall` entries in order. `when: "install"` (the
+default) runs only when install was selected; `when: "always"` also runs with
+`--no-install`. Failures in postInstall warn but do not fail the scaffold; they
+are collected into the outro notes.
 
 ## 5. Registry: flavors
 
