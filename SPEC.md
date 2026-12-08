@@ -56,20 +56,14 @@ Rules:
 
 ## 3. Repo layout and ownership
 
-The repo root IS the `faststack` npm package. No workspaces, no nesting.
-This makes `npx github:tmih06/faststack` work before any npm publish and keeps
-template shipping trivial (templates/ is already at root).
-
 ```
 faststack/
   SPEC.md                       this file (lead owns)
   README.md                     user-facing docs (lead owns, devs contribute sections)
-  package.json                  THE faststack package: bin, deps, files        [SYSTEMS]
-  src/                          CLI TypeScript source                          [SYSTEMS]
+  package.json                  bun workspace root: packages/*
   packages/
-    create/                     standalone `create-faststack` alias package
-                                (own package.json, published separately,
-                                NOT a workspace member)                        [SYSTEMS]
+    cli/                        npm package "faststack", bin faststack       [SYSTEMS]
+    create/                     npm package "create-faststack", thin alias   [SYSTEMS]
   templates/
     web/                        vite+ React SPA on CF static assets          [FRONTEND]
     fullstack/                  web + CF worker, /api, Durable Objects       [FRONTEND]
@@ -280,7 +274,7 @@ Direct lift of omp-broker patterns:
 | agentation | react flavors | ON | dev-only `<Agentation />` mount, devDep, note about MCP |
 | react-doctor | react flavors | ON | devDep + `doctor` script + CI scan-on-PR workflow note |
 | playwright | react flavors, static | OFF | @playwright/test, one cold-entry smoke spec, `test:e2e` script |
-| size-budget | web, fullstack, static | ON | `scripts/size-budget.ts` reading the vite manifest, fails CI over budgets: 150 kB total cold-entry JS, 50 kB route startup JS, 20 kB first-view CSS — all measured as brotli bytes. Wired into `ci` script |
+| size-budget | web, fullstack, static | ON | `scripts/size-budget.ts` reading the vite manifest for vite+ flavors, fails CI over budgets: 150 kB total cold-entry JS, 50 kB route startup JS, 20 kB first-view CSS — all measured as brotli bytes. Wired into `ci` script. Astro 7 static builds do not emit a Vite manifest, so static uses the same script with an emitted-CSS scan fallback (zero JS budgets) |
 | knip | all TS flavors | OFF | knip config + `deadcode` script |
 | hk | ALL flavors incl. go | ON | hk git hooks: pre-commit runs the project check-fast path (fmt-check + lint on changed), `hk install` postInstall |
 | skills | ALL flavors | ON | postInstall `bun x skills add tmih06/skills` (never fails scaffold) |
@@ -294,7 +288,7 @@ removes both. Static(astro) only offers tailwind/none.
 ### 7.1 Versions
 
 Pin major versions as in the user's repos: react ^19.3, typescript ~7.0,
-vite-plus ^1.8, tailwindcss ^4.3, wrangler ^4.x, oxlint/oxfmt via vite+.
+vite-plus ^1.9, tailwindcss ^4.3, wrangler ^4.x, oxlint/oxfmt via vite+.
 Use `^` ranges inside generated projects except where the user pins exact
 (agentation, react-doctor style dev tooling may pin exact). The CLI package
 itself pins dependencies exactly.
@@ -308,7 +302,7 @@ Every TS flavor vendors the anti-slop oxlint plugin:
   github.com/dmmulroy/anti-slop — vendor the generic rule set.
 - vite+ lint config: `extends: [cloudflare]` from `@cloudflare/oxlint-config`,
   `jsPlugins: [{ name: "anti-slop", specifier: "./tools/oxlint/anti-slop/index.ts" }]`,
-  all generic anti-slop rules as errors, ignorePatterns cover `tools/oxlint/**`,
+  all generic anti-slop rules as errors, direct devDependency `@oxlint/plugins` pinned exactly to the vite+-compatible version, ignorePatterns cover `tools/oxlint/**`,
   agent dirs (`.agents/**` etc.), dist/build outputs.
 - Effect flavors additionally enable the anti-slop effect rule group if present.
 

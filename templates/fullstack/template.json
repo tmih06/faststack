@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "name": "fullstack",
+  "kind": "flavor",
+  "label": "Fullstack (Cloudflare)",
+  "description": "Web SPA + Worker API at /api, Durable Objects, classic wrangler"
+}

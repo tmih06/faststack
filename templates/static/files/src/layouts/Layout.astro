@@ -1,0 +1,35 @@
+---
+import "../globals.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "{{PROJECT_NAME}} static site" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="header">
+        <a class="brand" href="/">{{PROJECT_NAME}}</a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a class="nav-link" href="/">Notes</a>
+          <a class="nav-link" href="/about/">About</a>
+        </nav>
+      </header>
+      <main class="main">
+        <slot />
+      </main>
+      <footer class="footer">Built with Astro, content collections, and Cloudflare assets.</footer>
+    </div>
+  </body>
+</html>

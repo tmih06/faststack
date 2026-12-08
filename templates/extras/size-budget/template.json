@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "size-budget",
+  "kind": "extra",
+  "label": "Size Budget",
+  "description": "Fail CI when brotli cold-entry, route, or CSS budgets regress",
+  "appliesTo": [
+    "web",
+    "fullstack",
+    "static"
+  ],
+  "default": true
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "react-doctor",
+  "kind": "extra",
+  "label": "React Doctor",
+  "description": "Deterministic React health scanner",
+  "appliesTo": [
+    "web",
+    "fullstack",
+    "fullstack-alchemy"
+  ],
+  "default": true,
+  "notes": [
+    "Run `bun run doctor` locally or add it as a scan step on pull requests."
+  ]
+}

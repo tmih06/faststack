@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "react-compiler",
+  "kind": "extra",
+  "label": "React Compiler",
+  "description": "Compile stable React components through the Babel preset",
+  "appliesTo": [
+    "web",
+    "fullstack",
+    "fullstack-alchemy"
+  ],
+  "default": true
+}

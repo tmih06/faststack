@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #171724;
+  --color-muted: #55576b;
+  --color-faint: #73758a;
+  --color-brand: #5b5ce2;
+  --color-brand-soft: #eeeaff;
+  --color-paper: #ffffff;
+  --color-wash: #f5f6fb;
+  --color-line: #e3e5ef;
+  --color-ready-bg: #e6f8ed;
+  --color-ready: #08743d;
+  --color-watch-bg: #fff3d6;
+  --color-watch: #8a5600;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    background: var(--color-wash);
+    color: var(--color-ink);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100dvh;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto flex min-h-dvh w-full max-w-6xl flex-col p-6;
+  }
+
+  .header {
+    @apply flex items-center justify-between gap-4 max-sm:flex-col max-sm:items-start;
+  }
+
+  .brand {
+    @apply text-[0.95rem] font-bold tracking-[-0.02em] text-ink no-underline;
+  }
+
+  .nav {
+    @apply flex gap-1 rounded-full border border-line bg-paper p-1;
+  }
+
+  .nav-link {
+    @apply rounded-full px-3 py-1.5 text-sm text-muted no-underline;
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  .nav-link.active {
+    @apply bg-brand-soft text-brand;
+  }
+
+  .main {
+    @apply flex-1 py-12;
+  }
+
+  .page {
+    @apply flex flex-col gap-5;
+  }
+
+  .kicker {
+    @apply m-0 text-xs font-bold tracking-[0.12em] text-brand uppercase;
+  }
+
+  .title {
+    @apply m-0 max-w-[13ch] text-[clamp(2rem,5vw,4rem)] leading-[0.95] tracking-[-0.055em];
+  }
+
+  .lead {
+    @apply m-0 max-w-2xl text-base leading-relaxed text-muted;
+  }
+
+  .grid {
+    @apply mt-3 grid grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] gap-3;
+  }
+
+  .card {
+    @apply flex min-h-44 flex-col gap-3 rounded-2xl border border-line bg-paper p-4;
+  }
+
+  .card h2 {
+    @apply m-0 text-xl leading-tight tracking-[-0.03em];
+  }
+
+  .card-topline {
+    @apply flex items-center justify-between gap-3;
+  }
+
+  .card-label {
+    @apply text-xs font-bold tracking-[0.08em] text-faint uppercase;
+  }
+
+  .status-ready,
+  .status-watch {
+    @apply rounded-full px-2 py-1 text-xs font-bold;
+  }
+
+  .status-ready {
+    @apply bg-ready-bg text-ready;
+  }
+
+  .status-watch {
+    @apply bg-watch-bg text-watch;
+  }
+
+  .card-value {
+    @apply text-3xl tracking-[-0.04em];
+  }
+
+  .card-detail {
+    @apply m-0 text-sm leading-normal text-muted;
+  }
+
+  .meta {
+    @apply text-sm text-faint;
+  }
+
+  .steps {
+    @apply m-0 grid list-none gap-3 p-0;
+  }
+
+  .step {
+    @apply flex flex-col gap-1 rounded-xl border border-line bg-paper p-4;
+  }
+
+  .step span {
+    @apply text-muted;
+  }
+
+  .button-link {
+    @apply self-start rounded-full bg-ink px-4 py-2.5 font-bold text-paper no-underline;
+  }
+
+  .text-link {
+    @apply mt-auto font-bold text-brand underline decoration-2 underline-offset-4;
+  }
+
+  .prose {
+    @apply max-w-2xl rounded-2xl border border-line bg-paper p-5 leading-relaxed text-muted;
+  }
+
+  .prose p {
+    @apply my-0 mb-4;
+  }
+
+  .prose p:last-child {
+    @apply mb-0;
+  }
+
+  .footer {
+    @apply text-sm text-faint;
+  }
+}

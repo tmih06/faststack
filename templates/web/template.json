@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "name": "web",
+  "kind": "flavor",
+  "label": "Web SPA",
+  "description": "Vite+ React SPA on Cloudflare static assets"
+}

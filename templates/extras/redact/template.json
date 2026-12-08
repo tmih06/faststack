@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "redact",
+  "kind": "extra",
+  "label": "TanStack Redact",
+  "description": "Smaller React runtime in the browser",
+  "appliesTo": [
+    "web",
+    "fullstack",
+    "fullstack-alchemy"
+  ],
+  "default": true
+}
