@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "stylex",
+  "kind": "styling",
+  "label": "StyleX",
+  "description": "Type-safe extracted atomic CSS with StyleX",
+  "appliesTo": [
+    "web",
+    "fullstack",
+    "fullstack-alchemy"
+  ],
+  "default": false,
+  "conflicts": [
+    "tailwind"
+  ]
+}

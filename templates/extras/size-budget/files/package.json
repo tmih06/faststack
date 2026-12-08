@@ -1,0 +1,6 @@
+{
+  "scripts": {
+    "size-budget": "bun scripts/size-budget.ts",
+    "ci": "bun run check && bun run test && bun run build && bun run size-budget"
+  }
+}

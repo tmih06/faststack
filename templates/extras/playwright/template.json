@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "name": "playwright",
+  "kind": "extra",
+  "label": "Playwright",
+  "description": "Cold-entry browser smoke test",
+  "appliesTo": [
+    "web",
+    "fullstack",
+    "fullstack-alchemy",
+    "static"
+  ],
+  "default": false
+}

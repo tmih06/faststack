@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "doctor": "react-doctor"
+  },
+  "devDependencies": {
+    "react-doctor": "0.9.23"
+  }
+}

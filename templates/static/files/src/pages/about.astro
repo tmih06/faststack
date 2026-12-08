@@ -1,0 +1,29 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="About — {{PROJECT_NAME}}" description="How this static faststack site is assembled">
+  <section class="page">
+    <p class="kicker">Build-time clarity</p>
+    <h1 class="title">Astro renders once; Cloudflare serves everywhere.</h1>
+    <p class="lead">
+      The site uses a content collection for typed Markdown entries, a shared layout
+      for accessible navigation, and a static build output that maps directly onto
+      Cloudflare Workers static assets.
+    </p>
+    <ol class="steps">
+      <li class="step">
+        <strong>Typed content</strong>
+        <span>Markdown frontmatter is validated by the collection schema before pages render.</span>
+      </li>
+      <li class="step">
+        <strong>Static output</strong>
+        <span>Astro writes plain HTML, CSS, and assets into <code>dist/</code>.</span>
+      </li>
+      <li class="step">
+        <strong>CDN delivery</strong>
+        <span>Wrangler deploys that directory with a real 404 page fallback.</span>
+      </li>
+    </ol>
+  </section>
+</Layout>

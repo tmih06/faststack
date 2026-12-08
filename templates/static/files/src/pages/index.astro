@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+
+import Layout from "../layouts/Layout.astro";
+import { isoDay } from "../lib/format";
+
+const notes = (await getCollection("notes")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout title="{{PROJECT_NAME}} — launch notes" description="Static launch notes powered by an Astro content collection">
+  <section class="page">
+    <p class="kicker">Static, but not shallow</p>
+    <h1 class="title">Launch notes with a real content pipeline.</h1>
+    <p class="lead">
+      These cards come from a typed Astro content collection at build time. Cloudflare
+      serves the result as plain static assets; no runtime server is required.
+    </p>
+    <div class="grid">
+      {notes.map((note) => (
+        <article class="card">
+          <div class="card-topline">
+            <span class="card-label">{isoDay(note.data.pubDate)}</span>
+            <span class="status-ready">static</span>
+          </div>
+          <h2>{note.data.title}</h2>
+          <p class="card-detail">{note.data.description}</p>
+          <a class="text-link" href={`/notes/${note.id}/`}>Read the note</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>

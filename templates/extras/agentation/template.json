@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "agentation",
+  "kind": "extra",
+  "label": "Agentation",
+  "description": "Dev-only visual feedback toolbar for coding agents",
+  "appliesTo": [
+    "web",
+    "fullstack",
+    "fullstack-alchemy"
+  ],
+  "default": true,
+  "notes": [
+    "Run the Agentation MCP server on http://localhost:4747 to sync annotations."
+  ]
+}

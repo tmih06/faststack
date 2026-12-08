@@ -1,0 +1,10 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "noEmit": true,
+    "incremental": true,
+    "types": ["node", "bun", "astro/client"]
+  },
+  "include": ["src/**/*.ts", "astro.config.ts", "vite.config.ts"],
+  "exclude": ["node_modules", "dist"]
+}

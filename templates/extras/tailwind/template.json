@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "tailwind",
+  "kind": "styling",
+  "label": "Tailwind CSS",
+  "description": "Tailwind CSS 4 utility styling",
+  "appliesTo": [
+    "web",
+    "fullstack",
+    "fullstack-alchemy",
+    "static"
+  ],
+  "default": true,
+  "conflicts": [
+    "stylex"
+  ]
+}

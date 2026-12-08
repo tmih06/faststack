@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "name": "static",
+  "kind": "flavor",
+  "label": "Static site (Astro)",
+  "description": "Astro static site on Cloudflare assets"
+}

@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from "astro:content";
+
+import Layout from "../../layouts/Layout.astro";
+import { isoDay, readingTimeMinutes } from "../../lib/format";
+
+export async function getStaticPaths() {
+  const notes = await getCollection("notes");
+
+  return notes.map((note) => ({
+    params: { id: note.id },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+---
+
+<Layout title={`${note.data.title} — {{PROJECT_NAME}}`} description={note.data.description}>
+  <article class="page article">
+    <p class="kicker">{isoDay(note.data.pubDate)} · {readingTimeMinutes(note.body)} min read</p>
+    <h1 class="title">{note.data.title}</h1>
+    <p class="lead">{note.data.description}</p>
+    <div class="prose">
+      <Content />
+    </div>
+    <a class="button-link" href="/">Back to notes</a>
+  </article>
+</Layout>
