@@ -11,7 +11,7 @@ export interface StatusCheck {
 export interface LaunchStatus {
   generatedAt: string;
   nextStep: string;
-  checks: StatusCheck[];
+  checks: Array<StatusCheck>;
 }
 
 export interface PreloadingStep {
@@ -23,7 +23,7 @@ export interface PreloadingGuide {
   kicker: string;
   title: string;
   summary: string;
-  steps: PreloadingStep[];
+  steps: Array<PreloadingStep>;
 }
 
 function delay(milliseconds: number) {
@@ -44,21 +44,24 @@ export async function loadLaunchStatus(): Promise<LaunchStatus> {
         label: "critical query",
         status: "ready",
         value: "before render",
-        detail: "The route loader awaited the same query options this component subscribes to.",
+        detail:
+          "The route loader awaited the same query options this component subscribes to.",
       },
       {
         id: "route-code",
         label: "route code",
         status: "ready",
         value: "split",
-        detail: "TanStack Router's autoCodeSplitting keeps the second route out of the cold entry.",
+        detail:
+          "TanStack Router's autoCodeSplitting keeps the second route out of the cold entry.",
       },
       {
         id: "asset-target",
         label: "asset target",
         status: "watch",
         value: "Cloudflare",
-        detail: "Deploy after the first production build; static assets use SPA fallback routing.",
+        detail:
+          "Deploy after the first production build; static assets use SPA fallback routing.",
       },
     ],
   };
@@ -79,11 +82,13 @@ export async function loadPreloadingGuide(): Promise<PreloadingGuide> {
       },
       {
         title: "2. The loader coordinates",
-        detail: "The loader starts the route query without waiting for the component to mount.",
+        detail:
+          "The loader starts the route query without waiting for the component to mount.",
       },
       {
         title: "3. The component subscribes",
-        detail: "useSuspenseQuery reads the same query key, so the page renders with cached data.",
+        detail:
+          "useSuspenseQuery reads the same query key, so the page renders with cached data.",
       },
     ],
   };

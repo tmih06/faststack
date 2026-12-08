@@ -1,5 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync, chmodSync } from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 
 type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
 type JsonObject = { [key: string]: JsonValue };
@@ -120,7 +121,7 @@ const packageJsons = new Map<string, JsonObject>();
 for (const sourceRoot of sources) {
   for (const file of walk(sourceRoot)) {
     const relative = path.relative(sourceRoot, file);
-    const renamed = relative.replace(/^(_gitignore|_npmrc)$/, (name) => name.slice(1));
+    const renamed = relative.replace(/^_gitignore$/, ".gitignore").replace(/^_npmrc$/, ".npmrc");
     const extension = path.extname(file).toLowerCase();
     const destination = path.join(target, renamed);
     mkdirSync(path.dirname(destination), { recursive: true });
@@ -144,6 +145,10 @@ for (const [relative, data] of packageJsons) {
   const destination = path.join(target, relative);
   mkdirSync(path.dirname(destination), { recursive: true });
   writeFileSync(destination, `${JSON.stringify(data, null, 2)}\n`);
+}
+
+if (argValue("git") !== "false") {
+  spawnSync("git", ["init", "-q"], { cwd: target, stdio: "ignore" });
 }
 
 console.log(`scaffolded ${flavor} (${styling}; extras: ${extras.join(",") || "none"}) into ${target}`);

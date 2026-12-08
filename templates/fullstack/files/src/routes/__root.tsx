@@ -32,7 +32,8 @@ function RootLayout() {
         <Outlet />
       </main>
       <footer className={classes.footer}>
-        Hover or focus a nav link for 50 ms: the next route loader starts before the click.
+        Hover or focus a nav link for 50 ms: the next route loader starts before the
+        click.
       </footer>
 {{#if agentation}}
       {import.meta.env.DEV ? <Agentation endpoint="http://localhost:4747" /> : null}

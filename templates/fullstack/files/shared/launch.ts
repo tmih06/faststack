@@ -12,7 +12,7 @@ export interface LaunchStatus {
   generatedAt: string;
   visits: number;
   nextStep: string;
-  checks: StatusCheck[];
+  checks: Array<StatusCheck>;
 }
 
 export interface PreloadingStep {
@@ -24,5 +24,5 @@ export interface PreloadingGuide {
   kicker: string;
   title: string;
   summary: string;
-  steps: PreloadingStep[];
+  steps: Array<PreloadingStep>;
 }

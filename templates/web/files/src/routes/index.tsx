@@ -25,7 +25,7 @@ function OverviewPage() {
       <p className={classes.kicker}>Launch readiness</p>
       <h1 className={classes.title}>A small app with real navigation work.</h1>
       <p className={classes.lead}>
-        This page's loader starts the critical query before React renders. The cards below
+        This page loader starts the critical query before React renders. The cards below
         come from that cache, so there is no post-render loading flash.
       </p>
       <div className={classes.grid}>
@@ -41,8 +41,8 @@ function OverviewPage() {
         ))}
       </div>
       <p className={classes.meta}>
-        Generated at <time dateTime={data.generatedAt}>{data.generatedAt}</time> · next step:{" "}
-        {data.nextStep}
+        Generated at <time dateTime={data.generatedAt}>{data.generatedAt}</time> · next
+        step: {data.nextStep}
       </p>
     </section>
   );

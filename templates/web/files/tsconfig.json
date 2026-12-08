@@ -17,6 +17,6 @@
     "incremental": true,
     "types": ["node", "bun", "vite/client"]
   },
-  "include": ["src", "vite.config.ts"],
+  "include": ["src", "scripts", "vite.config.ts"],
   "exclude": ["node_modules", "dist", "worker"]
 }
