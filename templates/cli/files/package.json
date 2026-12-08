@@ -1,0 +1,34 @@
+{
+  "name": "{{PROJECT_SLUG}}",
+  "version": "0.1.0",
+  "private": true,
+  "description": "{{PROJECT_NAME}} command line interface",
+  "type": "module",
+  "bin": {
+    "{{PROJECT_SLUG}}": "./src/bin.ts"
+  },
+  "scripts": {
+    "dev": "bun --watch src/cli.ts",
+    "start": "bun run src/cli.ts",
+    "check": "vp check",
+    "lint": "vp lint",
+    "lint:fix": "vp lint --fix",
+    "fmt": "vp fmt",
+    "fmt:check": "vp fmt --check",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "build": "bun build --compile --minify --target=bun ./src/bin.ts --outfile dist/{{PROJECT_SLUG}}",
+    "ci": "bun run check && bun run test && bun run build"
+  },
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "^0.2.0",
+    "@oxlint/plugins": "1.96.0",
+    "@types/bun": "^1.4.5",
+    "typescript": "~7.0.2",
+    "vite-plus": "^1.8.0"
+  },
+  "packageManager": "bun@1.4.5",
+  "engines": {
+    "bun": ">=1.4.4"
+  }
+}

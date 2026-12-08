@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "name": "cli",
+  "kind": "flavor",
+  "label": "CLI (Bun)",
+  "description": "TypeScript CLI, single-binary build",
+  "notes": ["build a standalone binary with `bun run build`"]
+}
