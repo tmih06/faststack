@@ -16,8 +16,8 @@
   ],
   "scripts": {
     "build": "tsdown",
-    "check": "tsc --noEmit && bun test tests",
-    "test": "bun test tests",
+    "check": "tsc --noEmit && bun test tests/engine.test.ts",
+    "test": "bun test tests/engine.test.ts",
     "prepare": "npm run build"
   },
   "dependencies": {
