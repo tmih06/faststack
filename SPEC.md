@@ -128,7 +128,7 @@ templates/<name>/
   "conflicts": ["stylex"],       // mutually exclusive (styling handled by group)
   "group": "Quality",             // optional multiselect group label
   "postInstall": [
-    { "cmd": "bunx", "args": ["skills", "add", "tmih06/skills"], "when": "install" }
+    { "cmd": "bun", "args": ["x", "skills", "add", "tmih06/skills"], "when": "install" }
   ],
   "notes": ["run `bun run doctor` after first dev start"]  // printed in outro
 }
@@ -146,8 +146,10 @@ flavors in fixed order from section 5, extras alphabetically within their group.
    by template authors; prefer conditional blocks.
 2. **Tokens**: `{{PROJECT_NAME}}` (display name) and `{{PROJECT_SLUG}}`
    (kebab-case, used in package.json name, wrangler name) are substituted in all
-   text files. Binary files (`.png .jpg .jpeg .gif .ico .webp .woff .woff2 .ttf
-   .otf .avif .mp4 .webm .pdf`) are copied raw with no processing.
+   text files. `{{PROJECT_SLUG}}` is also substituted in relative file and
+   directory names, which enables layouts such as `cmd/<slug>/main.go`.
+   Binary files (`.png .jpg .jpeg .gif .ico .webp .woff .woff2 .ttf .otf
+   .avif .mp4 .webm .pdf`) are copied raw with no processing.
 3. **Conditional blocks**: in text files, lines between `{{#if <extra>}}` and
    `{{/if}}` are kept only when that extra/choice is selected; `{{#unless <x>}}`
    inverts. Nesting is not supported. The markers themselves are always stripped.
@@ -166,11 +168,12 @@ flavors in fixed order from section 5, extras alphabetically within their group.
 
 ### 4.4 Post-install
 
-After file copy: `git init` (if selected) → package-manager install with bun
-(`bun install`, if selected) → each selected extra's `postInstall` entries in
-order. `when: "install"` (the default) runs only when install was selected;
-`when: "always"` also runs with `--no-install`. Failures in postInstall warn
-but do not fail the scaffold; they are collected into the outro notes.
+After file copy: `git init` (if selected) → dependency install when selected
+(`bun install` for package.json projects, `go mod tidy` for Go projects) →
+each selected extra's `postInstall` entries in order. `when: "install"` (the
+default) runs only when install was selected; `when: "always"` also runs with
+`--no-install`. Failures in postInstall warn but do not fail the scaffold; they
+are collected into the outro notes.
 
 ## 5. Registry: flavors
 
@@ -280,7 +283,7 @@ Direct lift of omp-broker patterns:
 | size-budget | web, fullstack, static | ON | `scripts/size-budget.ts` reading the vite manifest, fails CI over budgets: 150 kB total cold-entry JS, 50 kB route startup JS, 20 kB first-view CSS — all measured as brotli bytes. Wired into `ci` script |
 | knip | all TS flavors | OFF | knip config + `deadcode` script |
 | hk | ALL flavors incl. go | ON | hk git hooks: pre-commit runs the project check-fast path (fmt-check + lint on changed), `hk install` postInstall |
-| skills | ALL flavors | ON | postInstall `bunx skills add tmih06/skills` (never fails scaffold) |
+| skills | ALL flavors | ON | postInstall `bun x skills add tmih06/skills` (never fails scaffold) |
 | bubbletea | go | OFF | bubbletea v2 + lipgloss example TUI in cmd |
 
 Styling is a select-one group for react flavors (tailwind default). `none`

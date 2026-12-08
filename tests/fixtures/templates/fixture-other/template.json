@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "name": "fixture-other",
+  "kind": "flavor",
+  "label": "Fixture Other",
+  "description": "Second fixture flavor"
+}

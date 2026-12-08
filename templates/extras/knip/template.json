@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "name": "knip",
+  "kind": "extra",
+  "label": "Knip",
+  "description": "dead code and dependency analysis",
+  "appliesTo": ["web", "fullstack", "fullstack-alchemy", "static", "cli"],
+  "default": false,
+  "group": "Quality"
+}

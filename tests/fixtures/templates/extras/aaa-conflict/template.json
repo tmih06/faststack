@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "name": "aaa-conflict",
+  "kind": "extra",
+  "label": "AAA Conflict",
+  "description": "Conflicts with aaa",
+  "appliesTo": ["fixture-basic"],
+  "conflicts": ["aaa"]
+}

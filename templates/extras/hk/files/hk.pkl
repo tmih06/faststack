@@ -1,0 +1,28 @@
+amends "hk:/Config.pkl"
+
+import "hk:/Builtins.pkl"
+
+steps {
+  ["trailing_whitespace"] = Builtins.trailing_whitespace
+  ["newlines"] = Builtins.newlines
+{{#if go}}
+  ["go-fmt"] = Builtins.go_fmt
+  ["go-vet"] = Builtins.go_vet
+  ["gomod-tidy"] = Builtins.gomod_tidy
+{{/if}}
+{{#unless go}}
+  ["fmt"] = new Step {
+    glob = List("*.ts", "*.tsx", "*.js", "*.jsx", "*.json", "*.jsonc", "*.md", "*.css")
+    exclude = List("node_modules/**", "dist/**", "coverage/**", "tools/oxlint/**", "bun.lock")
+    check = "bun x vp fmt --check {{files}}"
+    fix = "bun x vp fmt {{files}}"
+    batch = true
+  }
+  ["lint"] = new Step {
+    glob = List("*.ts", "*.tsx", "*.js", "*.jsx")
+    exclude = List("node_modules/**", "dist/**", "coverage/**", "tools/oxlint/**")
+    check = "bun x vp lint {{files}}"
+    batch = true
+  }
+{{/if}}
+}

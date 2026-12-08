@@ -1,0 +1,16 @@
+always
+{{#if aaa}}
+aaa yes {{PROJECT_NAME}}
+{{/if}}
+{{#unless zzz}}
+zzz no
+{{/if}}
+{{#if styling-fixture-style}}
+style yes
+{{/if}}
+{{#if fixture-basic}}
+flavor yes
+{{/if}}
+{{#if missing}}
+missing yes
+{{/if}}

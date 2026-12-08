@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.wrangler/
+.alchemy/
+.env
+.env.*
+!.env.example

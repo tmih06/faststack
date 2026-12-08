@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "extra-z": "echo z"
+  },
+  "dependencies": {
+    "zzz": "1.0.0",
+    "shared": "3.0.0"
+  },
+  "arrayValue": ["zzz"]
+}

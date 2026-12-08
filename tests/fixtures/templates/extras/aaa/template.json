@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "name": "aaa",
+  "kind": "extra",
+  "label": "AAA",
+  "description": "First alphabetically",
+  "appliesTo": ["fixture-basic"],
+  "default": true,
+  "group": "Quality",
+  "postInstall": [
+    { "cmd": "echo", "args": ["aaa"], "when": "install" }
+  ],
+  "notes": ["aaa note"]
+}

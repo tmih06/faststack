@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "name": "fixture-style",
+  "kind": "styling",
+  "label": "Fixture Style",
+  "description": "Fixture styling choice",
+  "appliesTo": ["fixture-basic"],
+  "notes": ["style note"]
+}
