@@ -1,10 +1,10 @@
 {
-  "name": "faststack",
+  "name": "create-faststack",
   "version": "0.1.0",
   "description": "Interactive scaffolding CLI for a fast modern stack: bun, vite+, React/Redact, Cloudflare, astro, go.",
   "type": "module",
   "bin": {
-    "faststack": "./dist/bin.js"
+    "create-faststack": "./dist/bin.js"
   },
   "exports": {
     "./bin": "./dist/bin.js",
@@ -32,5 +32,24 @@
   "engines": {
     "node": ">=20"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tmih06/faststack.git"
+  },
+  "keywords": [
+    "scaffold",
+    "create",
+    "template",
+    "bun",
+    "vite",
+    "react",
+    "cloudflare",
+    "astro",
+    "cli"
+  ],
+  "author": "Thanh Minh",
+  "publishConfig": {
+    "access": "public"
+  }
 }

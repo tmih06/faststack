@@ -328,7 +328,7 @@ validated `/^[a-z0-9][a-z0-9-]*$/`; auto-fix and tell the user.
   bin re-exporting it, so `npm create faststack` works. Own package.json,
   published separately, NOT a workspace member. There is no bun workspace.
 - Distribution channels, in order of preference:
-  1. npm publish: `npx faststack` / `npm create faststack` / `bunx faststack`.
+  1. npm publish as `create-faststack`: `npm create faststack` / `npx create-faststack` / `bunx create-faststack`. The bare `faststack` npm name is taken by an abandoned unrelated package, so the create-* name IS the canonical package.
   2. `npx github:tmih06/faststack` — works because root package + prepare
      self-builds. Available the moment the first working version is pushed.
   3. GitHub Release tarball fallback: `npx <tarball-url>`, needs no npm account.

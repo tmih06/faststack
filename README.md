@@ -5,7 +5,7 @@ Pick a flavor, pick your extras, get a project that passes its own checks
 on the first run.
 
 ```bash
-npx faststack
+npx create-faststack
 ```
 
 Also works with `npm create faststack`, `bunx faststack`, or straight from
@@ -53,8 +53,8 @@ Every generated project is linted, formatted, typed, and tested out of the box.
 ## Non-interactive use
 
 ```bash
-npx faststack my-app --flavor web --yes
-npx faststack my-app --flavor fullstack --styling stylex --extras redact,hk --no-install
+npx create-faststack my-app --flavor web --yes
+npx create-faststack my-app --flavor fullstack --styling stylex --extras redact,hk --no-install
 ```
 
 Every prompt has a matching flag. `--yes` accepts all defaults, which makes
