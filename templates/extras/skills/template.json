@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "name": "skills",
+  "kind": "extra",
+  "label": "Agent skills",
+  "description": "install the tmih06/skills agent skill set",
+  "appliesTo": ["web", "fullstack", "fullstack-alchemy", "static", "cli", "go"],
+  "default": true,
+  "group": "Agent",
+  "postInstall": [
+    { "cmd": "bun", "args": ["x", "skills", "add", "tmih06/skills"], "when": "install" }
+  ],
+  "notes": ["agent skills are installed with `bun x skills add tmih06/skills`; failure does not block scaffolding"]
+}

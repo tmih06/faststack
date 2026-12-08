@@ -128,7 +128,7 @@ templates/<name>/
   "conflicts": ["stylex"],       // mutually exclusive (styling handled by group)
   "group": "Quality",             // optional multiselect group label
   "postInstall": [
-    { "cmd": "bunx", "args": ["skills", "add", "tmih06/skills"], "when": "install" }
+    { "cmd": "bun", "args": ["x", "skills", "add", "tmih06/skills"], "when": "install" }
   ],
   "notes": ["run `bun run doctor` after first dev start"]  // printed in outro
 }
@@ -169,7 +169,7 @@ flavors in fixed order from section 5, extras alphabetically within their group.
 ### 4.4 Post-install
 
 After file copy: `git init` (if selected) → dependency install when selected
-(`bun install` for package.json projects, `go mod download` for Go projects) →
+(`bun install` for package.json projects, `go mod tidy` for Go projects) →
 each selected extra's `postInstall` entries in order. `when: "install"` (the
 default) runs only when install was selected; `when: "always"` also runs with
 `--no-install`. Failures in postInstall warn but do not fail the scaffold; they
@@ -283,7 +283,7 @@ Direct lift of omp-broker patterns:
 | size-budget | web, fullstack, static | ON | `scripts/size-budget.ts` reading the vite manifest, fails CI over budgets: 150 kB total cold-entry JS, 50 kB route startup JS, 20 kB first-view CSS — all measured as brotli bytes. Wired into `ci` script |
 | knip | all TS flavors | OFF | knip config + `deadcode` script |
 | hk | ALL flavors incl. go | ON | hk git hooks: pre-commit runs the project check-fast path (fmt-check + lint on changed), `hk install` postInstall |
-| skills | ALL flavors | ON | postInstall `bunx skills add tmih06/skills` (never fails scaffold) |
+| skills | ALL flavors | ON | postInstall `bun x skills add tmih06/skills` (never fails scaffold) |
 | bubbletea | go | OFF | bubbletea v2 + lipgloss example TUI in cmd |
 
 Styling is a select-one group for react flavors (tailwind default). `none`

@@ -85,7 +85,7 @@ export async function runPostScaffold(options: {
     if (await fileExists(path.join(options.targetDir, "package.json"))) {
       await runWarningStep("bun install", "bun", ["install"], options.targetDir, warnings, ran);
     } else if (await fileExists(path.join(options.targetDir, "go.mod"))) {
-      await runWarningStep("go mod download", "go", ["mod", "download"], options.targetDir, warnings, ran);
+      await runWarningStep("go mod tidy", "go", ["mod", "tidy"], options.targetDir, warnings, ran);
     }
   }
   for (const step of options.postInstall) {

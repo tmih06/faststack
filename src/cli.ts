@@ -152,7 +152,7 @@ function nextSteps(
   if (scripts.has("dev")) steps.push("bun run dev");
   else if (scripts.has("build")) steps.push("bun run build");
   else if (hasGoMod) {
-    if (!install) steps.push("go mod download");
+    if (!install) steps.push("go mod tidy");
     steps.push("make test", "make build");
   }
   return steps;

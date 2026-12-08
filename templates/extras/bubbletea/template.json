@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "name": "bubbletea",
+  "kind": "extra",
+  "label": "Bubble Tea TUI",
+  "description": "bubbletea v2 + lipgloss example terminal UI",
+  "appliesTo": ["go"],
+  "default": false,
+  "group": "Interface",
+  "notes": ["run the compiled command with no arguments to open the TUI"]
+}

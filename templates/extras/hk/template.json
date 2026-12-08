@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "name": "hk",
+  "kind": "extra",
+  "label": "hk git hooks",
+  "description": "pre-commit checks through hk",
+  "appliesTo": ["web", "fullstack", "fullstack-alchemy", "static", "cli", "go"],
+  "default": true,
+  "group": "Quality",
+  "postInstall": [
+    { "cmd": "hk", "args": ["install"], "when": "install" }
+  ],
+  "notes": ["install hk with `mise use hk`, `brew install hk`, or `cargo install hk --locked` if `hk install` was skipped"]
+}

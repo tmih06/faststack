@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "name": "go",
+  "kind": "flavor",
+  "label": "Go CLI",
+  "description": "Go cmd/internal layout, optional bubbletea TUI",
+  "notes": ["use `make test` and `make build` for the Go workflow"]
+}
